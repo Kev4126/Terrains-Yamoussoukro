@@ -58,6 +58,7 @@ CREATE TABLE photo (
     url        TEXT NOT NULL,
     id_terrain INTEGER NOT NULL REFERENCES terrain(id) ON DELETE CASCADE
 );
+
 CREATE TABLE avis (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     id_terrain INTEGER NOT NULL,

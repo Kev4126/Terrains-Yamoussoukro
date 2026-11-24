@@ -50,4 +50,55 @@
     </section>
   </div>
 </article>
+
+<section class="bloc-avis">
+  <h2>Avis et notes des acheteurs</h2>
+  
+  {% if avis_terrain %}
+    <ul class="liste-commentaires">
+      {% for avis in avis_terrain %}
+      <li class="commentaire-item">
+        <div class="commentaire-entete">
+          <strong>{{ avis['auteur'] }}</strong>
+          <span class="etoiles">
+            {{ '★' * avis['note'] }}{{ '☆' * (5 - avis['note']) }}
+          </span>
+        </div>
+        {% if avis['commentaire'] %}
+        <p>{{ avis['commentaire'] }}</p>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="vide-texte" style="margin-top: 1rem;">Aucun avis pour le moment. Soyez le premier à donner votre avis sur ce terrain !</p>
+  {% endif %}
+
+  <!-- Formulaire d'ajout d'avis (si connecté) -->
+  {% if utilisateur_courant %}
+  <form action="{{ url_for('poster_avis', terrain_id=terrain['id']) }}" method="post" style="margin-top: 1.5rem;">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Laisser un avis</h3>
+    <div class="champ" style="margin-bottom: 0.8rem;">
+      <label for="note">Note (1 à 5 étoiles)</label>
+      <select id="note" name="note" required>
+        <option value="5">★★★★★ (5/5)</option>
+        <option value="4">★★★★☆ (4/5)</option>
+        <option value="3">★★★☆☆ (3/5)</option>
+        <option value="2">★★☆☆☆ (2/5)</option>
+        <option value="1">★☆☆☆☆ (1/5)</option>
+      </select>
+    </div>
+    <div class="champ" style="margin-bottom: 0.8rem;">
+      <label for="commentaire">Votre commentaire (optionnel)</label>
+      <textarea id="commentaire" name="commentaire" rows="3" placeholder="Partagez votre expérience sur la visite de ce terrain..."></textarea>
+    </div>
+    <button class="bouton" type="submit">Publier mon avis</button>
+  </form>
+  {% else %}
+  <p style="margin-top: 1.2rem; font-size: 0.9rem;">
+    <a href="{{ url_for('connexion') }}">Connectez-vous</a> pour laisser un avis sur ce terrain.
+  </p>
+  {% endif %}
+</section>
 {% endblock %}
